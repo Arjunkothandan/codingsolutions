@@ -50,15 +50,24 @@ Explanation: Reads 01 from right to left. Therefore it is not a palindrome.
 ## Solution
 
 **Language:** Python  
-**Runtime:** 9 ms (beats 93.25%)  
-**Memory:** 19.2 MB (beats 23.86%)  
-**Submitted:** 2026-12-24T16:41:33.706Z  
+**Runtime:** 22 ms (beats 11.01%)  
+**Memory:** 19.4 MB (beats 5.21%)  
+**Submitted:** 2026-12-24T16:45:04.336Z  
 
 ```py
 class Solution:
     def isPalindrome(self, x: int) -> bool:
-        return str(x) == str(x)[::-1]
+        n = abs(x)
+        temp = n
+        rev = 0
+
+        if x < 0:
+            return False
         
+        while n!=0:
+            rev = rev*10 + n%10
+            n//=10
+        return True if rev == temp else False
 ```
 
 ---
